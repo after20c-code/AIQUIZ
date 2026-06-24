@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /quizSets/{setId} {
+      allow read: if true;
+      allow write: if true; // TODO: Phase 2에서 Firebase Auth로 전환
+    }
+
+    match /quizSets/{setId}/questions/{questionId} {
+      allow read: if true;
+      allow write: if true; // TODO: Phase 2에서 Firebase Auth로 전환
+    }
+
+    match /quizSets/{setId}/submissions/{submissionId} {
+      allow create: if true;
+      allow read: if true;
+      allow update, delete: if false;
+    }
+
+    match /leaderboards/{setId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

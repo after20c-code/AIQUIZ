@@ -1,0 +1,30 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules
+functions/node_modules
+
+# Build
+dist
+functions/lib
+
+# Environment variables (NEVER commit these)
+.env.local
+.env.*.local
+api.md
+
+# Editor
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Firebase
+.firebase
+firebase-debug.log
+firestore-debug.log
